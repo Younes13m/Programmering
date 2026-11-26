@@ -50,10 +50,14 @@ Längden +1 -->
 <body>
   <script src="http://koda.nu/simple.js">
     
-   var snakeX = 430
-   var snakeY = 230
-   var snakeStorlek = 40
-   var snakeLangd = 40
+   
+  //  var snakeX = 430
+  //  var snakeY = 230
+  //  var snakeStorlek = 40
+  //  var snakeLangd = 40
+   var snake = {x: 430, y: 230, size: 40, speed: 1, color: "white"} 
+   
+   
 
    var column = 8;
    var rows = 6
@@ -64,7 +68,7 @@ Längden +1 -->
 
    
     function update() {
-    fill("black")
+      fill("black")
     
   rectangle(400, 200, 800, 600, "green")
 
@@ -93,14 +97,40 @@ for (var row = 0; row < 6; row++) {
 
         var squareX = startX + column * 100;
         var squareY = startY + row * 100;
-         }
+      }
+
+      if (keyboard.left || keyboard.a) {
+        snake.x = snake.x - snake.speed
+      }
+
+      if (keyboard.down || keyboard.s) {
+        snake.y = snake.y + snake.speed
+      }
+
+      if (keyboard.right || keyboard.d) {
+        snake.x = snake.x + snake.speed
+      }
+
+      if (keyboard.up || keyboard.w) {
+        snake.y = snake.y - snake.speed
+      }
+
+
+
+            
+
+
+      
+
+
+
 
       
    
 
    
 
-   rectangle(snakeX, snakeY, snakeStorlek, snakeLangd, "white")
+   rectangle(snake.x, snake.y, snake.size, snake.size, "white")
 
   
 
@@ -109,6 +139,9 @@ for (var row = 0; row < 6; row++) {
    
    
 }
+
+    }
+      
    
 
 
