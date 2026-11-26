@@ -114,6 +114,15 @@ for (var row = 0; row < 6; row++) {
       if (keyboard.up || keyboard.w) {
         snake.y = snake.y - snake.speed
       }
+      // Dessa if-satserna visar ormens rörelser ifall man rör en viss tangent
+
+      if (snake.x > totalWidth) {
+        // stopUpdate()
+      }
+
+      if (snake.y <totalHeight) {
+        // stopUpdate()
+      }
 
 
 
