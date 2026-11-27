@@ -57,6 +57,13 @@ Längden +1 -->
   //  var snakeLangd = 40
    var snake = {x: 430, y: 230, size: 40, speed: 1, color: "white"} 
    
+   var appleX = random(400, 1200);
+   var appleY = random(200, 800);
+   var appleStorlek = 10
+   
+   // Dessa variabler visar äpplets koordinater och storlek
+   
+   
    
 
    var column = 8;
@@ -69,6 +76,8 @@ Längden +1 -->
    
     function update() {
       fill("black")
+
+   
     
   rectangle(400, 200, 800, 600, "green")
 
@@ -117,7 +126,7 @@ for (var row = 0; row < 6; row++) {
       // Dessa if-satserna visar ormens rörelser ifall man rör en viss tangent
 
       if (snake.x > totalWidth) {
-        // stopUpdate()
+        // stopUpdate().
       }
 
       if (snake.y <totalHeight) {
@@ -140,6 +149,7 @@ for (var row = 0; row < 6; row++) {
    
 
    rectangle(snake.x, snake.y, snake.size, snake.size, "white")
+   circle(appleX, appleY, appleStorlek, "red")
 
   
 
