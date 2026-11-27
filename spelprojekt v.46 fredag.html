@@ -147,9 +147,18 @@ for (var row = 0; row < 6; row++) {
    
 
    
-
+   // ormens placering
    rectangle(snake.x, snake.y, snake.size, snake.size, "white")
+   // äpplets placering
    circle(appleX, appleY, appleStorlek, "red")
+
+  // detta gör så att när ormen äter äpplet får äpplet en ny plats på spelplanen
+   if (snake.x + 20 > appleX && snake.x < appleX + 20 &&
+    snake.y + 20 > appleY && snake.y < appleY + 20) {
+
+    appleX = random(450, 1150);
+    appleY = random(250, 750);
+}
 
   
 
