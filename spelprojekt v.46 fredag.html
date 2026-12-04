@@ -55,11 +55,13 @@ Längden +1 -->
   //  var snakeY = 230
   //  var snakeStorlek = 40
   //  var snakeLangd = 40
-   var snake = {x: 430, y: 230, size: 40, speed: 1, color: "white"} 
+   var snake = {x: 430, y: 230, size: 30, speed: 5, color: "white"} 
    
    var appleX = random(400, 1200);
    var appleY = random(200, 800);
    var appleStorlek = 10
+   var bodyX = snake.x;
+   var bodyY = snake.y;
    
    // Dessa variabler visar äpplets koordinater och storlek
    
@@ -107,6 +109,7 @@ for (var row = 0; row < 6; row++) {
         var squareX = startX + column * 100;
         var squareY = startY + row * 100;
       }
+      }
 
       if (keyboard.left || keyboard.a) {
         snake.x = snake.x - snake.speed
@@ -125,16 +128,41 @@ for (var row = 0; row < 6; row++) {
       }
       // Dessa if-satserna visar ormens rörelser ifall man rör en viss tangent
 
-      if (snake.x > totalWidth) {
-        // stopUpdate().
+      // Dessa if-satserna visar att ifall ormen träffar en kant så stannar spelet
+      if (snake.x + snake.size > 1200) {
+        stopUpdate()
+        text(400, 100, 40, "GAME OVER", "red")
       }
 
-      if (snake.y <totalHeight) {
-        // stopUpdate()
+      if (snake.y + snake.size > 800) {
+        stopUpdate()
+         text(400, 100, 40, "GAME OVER", "red")
       }
 
+      if(snake.x < 400) {
+        stopUpdate()
+         text(400, 100, 40, "GAME OVER", "red")
+      }
 
+      if (snake.y < 200) {
+        stopUpdate()
+         text(400, 100, 40, "GAME OVER", "red")
+      }
 
+    //   if (snake.x + 30 > appleX) {
+    // snake.size = snake.size + 10;
+    //}
+
+    if (snake.x + 20 > appleX && snake.x < appleX + 20 &&
+    snake.y + 20 > appleY && snake.y < appleY + 20) {
+
+    bodyX = snake.x;
+    bodyY = snake.y;
+
+    appleX = random(450, 1150);
+    appleY = random(250, 750);
+}
+    
             
 
 
@@ -153,12 +181,12 @@ for (var row = 0; row < 6; row++) {
    circle(appleX, appleY, appleStorlek, "red")
 
   // detta gör så att när ormen äter äpplet får äpplet en ny plats på spelplanen
-   if (snake.x + 20 > appleX && snake.x < appleX + 20 &&
-    snake.y + 20 > appleY && snake.y < appleY + 20) {
+//    if (snake.x + 20 > appleX && snake.x < appleX + 20 &&
+//     snake.y + 20 > appleY && snake.y < appleY + 20) {
 
-    appleX = random(450, 1150);
-    appleY = random(250, 750);
-}
+//     appleX = random(450, 1150);
+//     appleY = random(250, 750);
+// }
 
   
 
@@ -166,7 +194,7 @@ for (var row = 0; row < 6; row++) {
   //  var snakeY = random(230, 730);
    
    
-}
+
 
     }
       
