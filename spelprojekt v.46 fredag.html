@@ -57,11 +57,17 @@ Längden +1 -->
   //  var snakeLangd = 40
    var snake = {x: 430, y: 230, size: 30, speed: 5, color: "white"}
 
-   var appleX = random(400, 1200);
-   var appleY = random(200, 800);
+   var appleX = random(450, 1150);
+   var appleY = random(250, 750);
    var appleStorlek = 10
 
    // Dessa variabler visar äpplets koordinater och storlek
+
+   var bombX = random(450, 1150);
+   var bombY = random(250, 750);
+   var bombStorlek = 10;
+
+   // dessa koordinater visar bombens koordinater som används för att lura spelaren
 
 
 
@@ -124,6 +130,7 @@ for (var row = 0; row < 6; row++) {
       if (keyboard.up || keyboard.w) {
         snake.y = snake.y - snake.speed
       }
+      
       // Dessa if-satserna visar ormens rörelser ifall man rör en viss tangent
 
       // Dessa if-satserna visar att ifall ormen träffar en kant så stannar spelet
@@ -176,10 +183,27 @@ for (var row = 0; row < 6; row++) {
   appleY = random(250, 750);
  }
 
+ circle(bombX, bombY, bombStorlek, "black")
+//  if (snake.x + 20 > bombX && snake.x < bombX + 20 &&
+//   snake.y + 20 > bombY && snake.y < bombY +20) {
+    
+//     stopUpdate()
+//      text(400, 100, 40, "GAME OVER", "red")
+  
+//  }
+if (snake.x + 30 > bombX - 10 && snake.x < bombX + 10 &&
+    snake.y + 30 > bombY - 10 && snake.y < bombY + 10) {
+    text(400, 100, 40, "GAME OVER", "red");
+    stopUpdate();
+    
+}
 
 
-  //  var snakeX = random(430, 1130);
-  //  var snakeY = random(230, 730);
+
+
+
+
+  
 
 
 
