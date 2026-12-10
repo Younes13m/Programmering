@@ -4,7 +4,7 @@ Spelet kommer att vara inspirerat av det klassiska spelet Snake. Spelaren styr e
 Under spelets gång kommer det även att dyka upp ett särskilt föremål som är tänkt att lura spelaren. Om ormen kommer i kontakt med detta föremål förlorar spelaren spelet.
 Spelplanen kommer att vara rektangulär och bestå av fyra kanter: två långsidor och två kortsidor. Om ormen rör vid någon av dessa kanter avslutas spelet.
 Spelet har inget slutmål eller någon möjlighet att vinna. Målet är istället att samla så många poäng som möjligt och försöka slå sitt tidigare rekord innan spelet tar slut.
-Spelaren/ormen har 1 liv och livet tar slut ifall spelaren krockar med en kant eller plockar upp det lurande föremålet. 
+Spelaren/ormen har 1 liv och livet tar slut ifall spelaren krockar med en kant eller plockar upp det lurande föremålet.
 // --- SAKER JAG VILL ÖVA PÅ (utifrån tidigare feedback) ---
 // (Vad har du fått feedback om tidigare som du vill bli bättre på,
 //  eller något du aldrig hann klart med? Skriv in det här och se till
@@ -14,16 +14,16 @@ Spelaren/ormen har 1 liv och livet tar slut ifall spelaren krockar med en kant e
 // --- MITT KRAV (måste finnas) ---
 // Antal spelare: 1 spelare som kommer vara ormen.
 // Antal fiender/hinder: Det kommer finnas ett lurande föremål som ska locka spelaren att fånga upp den så att man förlorar spelet.
-// Mål (hur vinner/klarar man spelet?): Det finns inget slutmål utan meningen med spelet är att man ska samla så mycket poäng som möjligt utan att förlora. 
-// Förlustvillkor (hur förlorar man?): Man förlorar genom att plocka upp det lurande föremålet eller träffa spelplanens kanter. 
+// Mål (hur vinner/klarar man spelet?): Det finns inget slutmål utan meningen med spelet är att man ska samla så mycket poäng som möjligt utan att förlora.
+// Förlustvillkor (hur förlorar man?): Man förlorar genom att plocka upp det lurande föremålet eller träffa spelplanens kanter.
 
 // --- MIN REKOMMENDATION (bör finnas) ---
-// 1. Ett lurande föremål som avslutar spelet. Det finns inget slutmål utan meningen med spelet är att man ska samla så mycket poäng som möjligt utan att förlora. 
+// 1. Ett lurande föremål som avslutar spelet. Det finns inget slutmål utan meningen med spelet är att man ska samla så mycket poäng som möjligt utan att förlora.
 // 2. Flera av de föremålen som får spelaren/ormen att växa ska ligga ute på spelplanen samtidgt.
 
 // --- MIN UTMANING (kan finnas, om tid finns) ---
 // 1. Spelarens hastighet ökar en grad för varje 5:e poäng som plockas upp.
-// 2. 
+// 2.
 
 // --- FÖRBÄTTRINGAR ATT GÖRA SEN ---
 // (Lägg till fler idéer här under hela projektet.
@@ -49,24 +49,22 @@ Längden +1 -->
 </head>
 <body>
   <script src="http://koda.nu/simple.js">
-    
-   
+
+
   //  var snakeX = 430
   //  var snakeY = 230
   //  var snakeStorlek = 40
   //  var snakeLangd = 40
-   var snake = {x: 430, y: 230, size: 30, speed: 5, color: "white"} 
-   
+   var snake = {x: 430, y: 230, size: 30, speed: 5, color: "white"}
+
    var appleX = random(400, 1200);
    var appleY = random(200, 800);
    var appleStorlek = 10
-   var bodyX = snake.x;
-   var bodyY = snake.y;
-   
+
    // Dessa variabler visar äpplets koordinater och storlek
-   
-   
-   
+
+
+
 
    var column = 8;
    var rows = 6
@@ -75,18 +73,18 @@ Längden +1 -->
    var startX = 400;
    var startY = 200;
 
-   
+
     function update() {
       fill("black")
 
-   
-    
+
+
   rectangle(400, 200, 800, 600, "green")
 
   line(500, 800, 500, 200, 5, "white")
   line(600, 800, 600, 200, 5, "white")
 
-  
+
 //   for(i = 0; i < 300; i++) {
 //     line (500 + (i * 500), 800, 500, 200, 5, "white")
 //   }
@@ -98,7 +96,7 @@ for (var i = 0; i < 8; i++) {
 
 for (var i = 0; i < 10; i++) {
     line(400, 300 + (i * 100), 1200, 300 + (i * 100), 5, "darkgreen");
-    
+
 }
 
 for (var row = 0; row < 6; row++) {
@@ -153,52 +151,42 @@ for (var row = 0; row < 6; row++) {
     // snake.size = snake.size + 10;
     //}
 
-    if (snake.x + 20 > appleX && snake.x < appleX + 20 &&
-    snake.y + 20 > appleY && snake.y < appleY + 20) {
-
-    bodyX = snake.x;
-    bodyY = snake.y;
-
-    appleX = random(450, 1150);
-    appleY = random(250, 750);
-}
-    
-            
-
-
-      
 
 
 
 
-      
-   
 
-   
+
+
+
+
+
+
+
    // ormens placering
    rectangle(snake.x, snake.y, snake.size, snake.size, "white")
    // äpplets placering
    circle(appleX, appleY, appleStorlek, "red")
 
   // detta gör så att när ormen äter äpplet får äpplet en ny plats på spelplanen
-//    if (snake.x + 20 > appleX && snake.x < appleX + 20 &&
-//     snake.y + 20 > appleY && snake.y < appleY + 20) {
+  if (snake.x + 20 > appleX && snake.x < appleX + 20 &&
+  snake.y + 20 > appleY && snake.y < appleY + 20) {
 
-//     appleX = random(450, 1150);
-//     appleY = random(250, 750);
-// }
+  appleX = random(450, 1150);
+  appleY = random(250, 750);
+ }
 
-  
+
 
   //  var snakeX = random(430, 1130);
   //  var snakeY = random(230, 730);
-   
-   
+
+
 
 
     }
-      
-   
+
+
 
 
 
